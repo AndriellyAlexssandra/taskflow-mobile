@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import * as SecureStore from "expo-secure-store";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
@@ -24,6 +24,7 @@ export function AuthProvider({ children }) {
   async function login(dadosUsuario, novoToken) {
     await SecureStore.setItemAsync("token", novoToken);
     await SecureStore.setItemAsync("usuario", JSON.stringify(dadosUsuario));
+    
     setToken(novoToken);
     setUsuario(dadosUsuario);
   }

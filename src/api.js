@@ -13,12 +13,14 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 export function mensagensDeErro(erro) {
-  const dados = erro?.response?.data?.erro;
+  const dados = erro.response?.data?.erro;
   if (!dados) {
     return ["Não foi possível conectar á API :( "];
   }
+  if (typeof dados === "string") {
+    return [dados];
+  }
   if (dados.detalhes) return dados.detalhes;
-
   return [dados.mensagem || "Ocorreu um erro inesperado :("];
 }
 
