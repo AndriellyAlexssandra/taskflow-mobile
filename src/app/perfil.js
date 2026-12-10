@@ -1,37 +1,17 @@
-import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import api, { mensagensDeErro } from "../api";
 import { useAuth } from "../contextos/AuthContext";
 
-export default function Tarefas() {
+export default function Perfil() {
   const { usuario, logout } = useAuth();
-  const [total, setTotal] = useState(null);
-  const [erro, setErro] = useState("");
 
-  useEffect(() => {
-    async function contarTotal() {
-      try {
-        const resposta = await api.get("/tarefas");
-        setTotal(resposta.data.length);
-      } catch (erro) {
-        setErro(mensagensDeErro(erro).join("\n"));
-      }
-    }
-    contarTotal();
-  }, []);
   return (
-    <SafeAreaView style={styles.tela}>
+    <SafeAreaView style={styles.tela} edges={["bottom"]}>
       <View style={styles.conteudo}>
-        <Text style={styles.titulo}>Minhas tarefas</Text>
-
-        <Text style={styles.texto}>Olá, {usuario?.nome}!</Text>
-
-        {total !== null && (
-          <Text style={styles.texto}>Você tem {total} tarefa(s) na API.</Text>
-        )}
-
-        {erro !== "" && <Text style={styles.erro}>{erro}</Text>}
+        <Text style={styles.rotulo}>Nome</Text>
+        <Text style={styles.valor}>{usuario?.nome}</Text>
+        <Text style={styles.rotulo}>E-mail</Text>
+        <Text style={styles.valor}>{usuario?.email}</Text>
         <Pressable
           onPress={logout}
           accessibilityRole="button"
@@ -54,30 +34,24 @@ const styles = StyleSheet.create({
   },
   conteudo: {
     flex: 1,
-    justifyContent: "center",
     padding: 24,
   },
-  titulo: {
-    fontSize: 28,
+  rotulo: {
+    fontSize: 13,
     fontWeight: "bold",
-    color: "#1B5E9A",
-    marginBottom: 16,
+    color: "#64748B",
+    marginTop: 16,
   },
-  texto: {
-    fontSize: 16,
+  valor: {
+    fontSize: 18,
     color: "#1E293B",
-    marginBottom: 8,
-  },
-  erro: {
-    color: "#B91C1C",
-    marginTop: 8,
   },
   botao: {
     backgroundColor: "#B91C1C",
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: "center",
-    marginTop: 32,
+    marginTop: 40,
   },
   botaoPressionado: {
     backgroundColor: "#7F1D1D",
