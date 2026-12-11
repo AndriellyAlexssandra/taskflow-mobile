@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Image,
   KeyboardAvoidingView,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -10,9 +11,9 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
 import api, { mensagensDeErro } from "../api";
 import { useAuth } from "../contextos/AuthContext";
+import FundoGradienteAnimado from "../componentes/FundoGradienteAnimado";
 
 export default function Login() {
   const { login } = useAuth();
@@ -52,15 +53,17 @@ export default function Login() {
   }
 
   return (
-    <LinearGradient
-      colors={["#1B5E9A", "#4F46E5", "#7C3AED"]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={styles.gradiente}
-    >
+    <FundoGradienteAnimado>
       <SafeAreaView style={styles.tela}>
-        <KeyboardAvoidingView behavior="padding" style={styles.conteudo}>
-          <Image source={require("../../assets/logo.png")} style={styles.logo} />
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={styles.conteudo}
+        >
+          <Image
+            source={require("../../assets/logo.png")}
+            style={styles.logo}
+            resizeMode="contain"
+          />
           <Text style={styles.titulo}>TaskFlow</Text>
           <Text style={styles.subtitulo}>
             Gerencie suas tarefas de forma eficiente e organizada.
@@ -138,16 +141,14 @@ export default function Login() {
           </Pressable>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </LinearGradient>
+    </FundoGradienteAnimado>
   );
 }
 
 const styles = StyleSheet.create({
-  gradiente: {
-    flex: 1,
-  },
   tela: {
     flex: 1,
+    backgroundColor: "transparent",
   },
   conteudo: {
     flex: 1,
@@ -155,10 +156,11 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   logo: {
-    width: 88,
-    height: 88,
+    width: 96,
+    height: 96,
     alignSelf: "center",
     marginBottom: 12,
+    backgroundColor: "transparent",
   },
   titulo: {
     fontSize: 32,

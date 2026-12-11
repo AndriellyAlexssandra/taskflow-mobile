@@ -18,7 +18,6 @@ function Rotas() {
     <Stack
       screenOptions={{
         headerTintColor: "#1B5E9A",
-
         headerTitleStyle: { fontWeight: "bold" },
       }}
     >
